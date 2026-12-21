@@ -36,6 +36,7 @@ from openai import OpenAI
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 from dotenv import load_dotenv
+
 # ─── Configuration ──────────────────────────────────────────────────────
 
 CORPUS_DIR        = Path(__file__).parent / "corpus"
@@ -50,14 +51,20 @@ CHUNK_OVERLAP     = 150    # characters
 load_dotenv()
 
 openai = OpenAI()
-QDRANT_URL = "https://2288a219-e6db-4daf-9bbb-e147ef0d9cea.us-east-1-1.aws.cloud.qdrant.io"
-QDRANT_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIiwiZXhwIjoxODAwNDQ4MzI4LCJzdWJqZWN0IjoiYXBpLWtleTpkYTBiYTA5Ni1mMWMyLTQ4MDAtYWRmNC02ZWM0ZDI2OTEzOTAifQ.U6TowIvRspyjdtKykLuMhlYgemKY1yzUhRIMjuK440M"
+
+QDRANT_URL = os.getenv("QDRANT_URL")
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
+
+if not QDRANT_URL:
+    raise ValueError("QDRANT_URL is not configured.")
+
+if not QDRANT_API_KEY:
+    raise ValueError("QDRANT_API_KEY is not configured.")
 
 qdrant = QdrantClient(
     url=QDRANT_URL,
     api_key=QDRANT_API_KEY,
 )
-
 
 # ─── Step 1: Load the corpus ────────────────────────────────────────────
 

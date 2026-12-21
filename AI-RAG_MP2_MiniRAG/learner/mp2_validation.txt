@@ -3,17 +3,17 @@
 
   ✓ q1_red_headed_league_assistant
       Q: Who was the assistant working at Jabez Wilson's pawnshop, and what was his real identity?
-      Cited: 04_engineers_thumb.txt, 01_red_headed_league.txt, 03_blue_carbuncle.txt
+      Cited: 01_red_headed_league.txt
       Expected: 01_red_headed_league.txt
       Facts matched: 4/5
-      Latency: 3377.86ms
+      Latency: 4086.51ms
 
   ✓ q2_speckled_band_murder_weapon
       Q: What killed Julia Stoner at Stoke Moran, and how was the method discovered?
-      Cited: 02_speckled_band.txt, 04_engineers_thumb.txt
+      Cited: 02_speckled_band.txt
       Expected: 02_speckled_band.txt
       Facts matched: 5/6
-      Latency: 3520.05ms
+      Latency: 4531.78ms
 
   Source-match: 2/2
 
@@ -21,23 +21,23 @@
 
   ✓ q3_blue_carbuncle_hat
       Q: Who was Henry Baker, and how did the hat help Sherlock Holmes trace the owner of the goose?
-      Cited: 05_scandal_in_bohemia.txt, 04_engineers_thumb.txt, 01_red_headed_league.txt, 03_blue_carbuncle.txt
+      Cited: 03_blue_carbuncle.txt
       Expected: 03_blue_carbuncle.txt
       Facts matched: 4/4
-      Latency: 3454.78ms
+      Latency: 3596.99ms
 
   ✓ q4_engineers_thumb_escape
       Q: What happened to Victor Hatherley during his visit to Colonel Stark's property, and how did he escape the hydraulic press?
-      Cited: 02_speckled_band.txt, 01_red_headed_league.txt, 04_engineers_thumb.txt
+      Cited: 04_engineers_thumb.txt
       Expected: 04_engineers_thumb.txt
       Facts matched: 5/5
-      Latency: 5394.47ms
+      Latency: 4908.2ms
 
   ✓ q5_scandal_in_bohemia_adler
       Q: How did Irene Adler discover Sherlock Holmes's plan, and how did she protect the photograph and outwit him?
-      Cited: 05_scandal_in_bohemia.txt, 04_engineers_thumb.txt
+      Cited: 05_scandal_in_bohemia.txt
       Expected: 05_scandal_in_bohemia.txt
       Facts matched: 4/5
-      Latency: 5146.6ms
+      Latency: 4350.57ms
 
   Source-match: 3/3

@@ -304,7 +304,7 @@ def ingest_chunks(chunks: list[dict[str, Any]]) -> None:
 
 # ─── Step 6: Retrieve ───────────────────────────────────────────────────
 
-def retrieve(query: str, k: int = 3) -> list[dict[str, Any]]:
+def retrieve(query: str, k: int = 10) -> list[dict[str, Any]]:
     """Retrieve top-k chunks for a query.
 
     TODO:
@@ -333,7 +333,6 @@ def retrieve(query: str, k: int = 3) -> list[dict[str, Any]]:
         retrieved_chunks.append(chunk)
 
     return retrieved_chunks
-
 
 
 # ─── Step 7: Generate the answer ────────────────────────────────────────
@@ -367,30 +366,24 @@ Provide a concise but complete answer."""
 
 
 
-def answer(question: str, k: int = 3) -> dict[str, Any]:
-    """End-to-end: retrieve, format context, call LLM, return result.
+def answer(question: str, k: int = 10) -> dict[str, Any]:
+    """Retrieve relevant chunks, generate an answer, and return citations."""
 
-    TODO:
-      - Call retrieve(question, k=k)
-      - Format the retrieved chunks into a context string
-        (include "[Source: <title> — <section>]" before each)
-      - Call openai.chat.completions.create with SYSTEM_PROMPT and the user message
-      - Return dict with: question, answer, citations, latency_ms
-    """
     start_time = time.perf_counter()
 
     retrieved_chunks = retrieve(question, k=k)
-
     if not retrieved_chunks:
         return {
             "question": question,
             "answer": "I could not find relevant information in the provided stories.",
             "citations": [],
-            "latency_ms": round((time.perf_counter() - start_time) * 1000, 2)
+            "latency_ms": round(
+                (time.perf_counter() - start_time) * 1000, 2
+            )
         }
 
+    # Build context using ALL retrieved chunks.
     context_parts = []
-    citations = []
 
     for chunk in retrieved_chunks:
         source_label = (
@@ -401,12 +394,18 @@ def answer(question: str, k: int = 3) -> dict[str, Any]:
             f"{source_label}\n{chunk['text']}"
         )
 
+    context = "\n\n".join(context_parts)
+
+    # Build citations using only the top 5 retrieved chunks.
+    citations = []
+    seen_citations = set()
+
+    for chunk in retrieved_chunks[:5]:
         citation_key = (chunk["source"], chunk["section"])
 
-        if not any(
-            (item["source"], item["section"]) == citation_key
-            for item in citations
-        ):
+        if citation_key not in seen_citations:
+            seen_citations.add(citation_key)
+
             citations.append({
                 "source": chunk["source"],
                 "title": chunk["title"],
@@ -414,26 +413,25 @@ def answer(question: str, k: int = 3) -> dict[str, Any]:
                 "score": chunk["score"]
             })
 
-    context = "\n\n".join(context_parts)
-
     user_message = f"""Question:
-        {question}
+{question}
 
-        Retrieved excerpts:
-        {context}
+Retrieved excerpts:
+{context}
 
-        Answer the question using only the retrieved excerpts.
+Answer the question using only the retrieved excerpts.
 
-        Important:
-        - Preserve exact names and important factual phrases from the excerpts.
-        - When describing a person's criminal status, use the exact wording from
-        the excerpts.
-        - Include all relevant identifying details.
-        - For questions about how something happened, explicitly explain the
-        mechanism and who caused or trained it.
-        - Cite the relevant story title and section.
-        - Do not invent or infer unsupported details.
-        """
+Important:
+- Preserve exact names and important factual phrases from the excerpts.
+- When describing a person's criminal status, use the exact wording from
+  the excerpts.
+- Include all relevant identifying details.
+- For questions about how something happened, explicitly explain the
+  mechanism and who caused or trained it.
+- Cite the relevant story title and section.
+- Do not invent or infer unsupported details.
+"""
+
     response = openai.chat.completions.create(
         model=CHAT_MODEL,
         messages=[

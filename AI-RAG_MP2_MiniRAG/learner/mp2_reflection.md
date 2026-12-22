@@ -39,7 +39,7 @@ One interesting observation was that retrieving more chunks did not always impro
 
 Another observation came from the chunking experiments. Changing the target chunk size from 500 to 1,000 characters, with different overlap settings, reduced the collection from 89 to 44 chunks. This demonstrated how chunking configuration can significantly affect the size of the vector collection.
 
-I also experimented with dominant-source filtering and hybrid reranking. Although these approaches changed the retrieved context and ranking, they did not consistently improve factual accuracy. Dominant-source filtering, in particular, reduced the validation score from 88% to 80%.
+I also experimented with dominant-source filtering and hybrid retrieval. Although these approaches changed the retrieved context and ranking, they did not consistently improve factual accuracy. Dominant-source filtering, in particular, reduced the validation score from 88% to 80%.
 
 Finally, I observed that an answer could be factually correct while receiving a lower validation score because its wording differed from the expected phrases. This highlighted the limitations of exact substring-based evaluation.
 

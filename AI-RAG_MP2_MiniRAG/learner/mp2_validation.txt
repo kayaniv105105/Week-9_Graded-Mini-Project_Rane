@@ -3,17 +3,17 @@
 
   ✓ q1_red_headed_league_assistant
       Q: Who was the assistant working at Jabez Wilson's pawnshop, and what was his real identity?
-      Cited: 04_engineers_thumb.txt, 03_blue_carbuncle.txt, 01_red_headed_league.txt
+      Cited: 01_red_headed_league.txt, 04_engineers_thumb.txt, 03_blue_carbuncle.txt
       Expected: 01_red_headed_league.txt
       Facts matched: 4/5
-      Latency: 4243.91ms
+      Latency: 3605.13ms
 
   ✓ q2_speckled_band_murder_weapon
       Q: What killed Julia Stoner at Stoke Moran, and how was the method discovered?
-      Cited: 04_engineers_thumb.txt, 02_speckled_band.txt
+      Cited: 02_speckled_band.txt, 04_engineers_thumb.txt
       Expected: 02_speckled_band.txt
       Facts matched: 6/6
-      Latency: 3703.71ms
+      Latency: 3865.7ms
 
   Source-match: 2/2
 
@@ -21,23 +21,23 @@
 
   ✓ q3_blue_carbuncle_hat
       Q: Who was Henry Baker, and how did the hat help Sherlock Holmes trace the owner of the goose?
-      Cited: 04_engineers_thumb.txt, 05_scandal_in_bohemia.txt, 03_blue_carbuncle.txt, 01_red_headed_league.txt
+      Cited: 01_red_headed_league.txt, 04_engineers_thumb.txt, 05_scandal_in_bohemia.txt, 03_blue_carbuncle.txt
       Expected: 03_blue_carbuncle.txt
       Facts matched: 4/4
-      Latency: 3569.4ms
+      Latency: 3829.2ms
 
   ✓ q4_engineers_thumb_escape
       Q: What happened to Victor Hatherley during his visit to Colonel Stark's property, and how did he escape the hydraulic press?
-      Cited: 04_engineers_thumb.txt, 02_speckled_band.txt, 01_red_headed_league.txt
+      Cited: 02_speckled_band.txt, 01_red_headed_league.txt, 04_engineers_thumb.txt
       Expected: 04_engineers_thumb.txt
       Facts matched: 5/5
-      Latency: 4451.81ms
+      Latency: 7424.3ms
 
   ✓ q5_scandal_in_bohemia_adler
       Q: How did Irene Adler discover Sherlock Holmes's plan, and how did she protect the photograph and outwit him?
       Cited: 04_engineers_thumb.txt, 05_scandal_in_bohemia.txt
       Expected: 05_scandal_in_bohemia.txt
       Facts matched: 4/5
-      Latency: 3871.71ms
+      Latency: 4976.79ms
 
   Source-match: 3/3

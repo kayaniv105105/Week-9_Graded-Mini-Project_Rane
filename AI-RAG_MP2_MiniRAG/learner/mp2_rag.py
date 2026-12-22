@@ -367,7 +367,7 @@ def answer(question: str, k: int = 10) -> dict[str, Any]:
     citations = []
     seen_citations = set()
 
-    for chunk in retrieved_chunks[:5]:
+    for chunk in retrieved_chunks:
         citation_key = (chunk["source"], chunk["section"])
 
         if citation_key not in seen_citations:

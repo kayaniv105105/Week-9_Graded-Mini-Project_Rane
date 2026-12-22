@@ -1,26 +1,3 @@
-"""MP2 · Mini-RAG — Starter Template
-====================================
-
-You'll build a complete RAG pipeline over the Sherlock Holmes corpus in this
-file. Fill in every TODO. The reference solution is ~250 lines, but yours can
-be shorter or longer — what matters is that it works end-to-end.
-
-Pipeline you're building:
-    corpus/*.txt  →  chunks  →  embeddings  →  Qdrant
-                                                  ↓
-                              question  →  retrieve  →  answer + citations
-
-Run sequence (once you've filled in the TODOs):
-    pip install -r requirements.txt
-    source .env                 # exports your OpenAI + Qdrant credentials
-    python mp2_rag.py ingest    # builds the collection (run once)
-    python mp2_rag.py ask       # interactive Q&A loop
-    python mp2_rag.py validate  # runs against data/predefined_questions.jsonl
-
-Tip: get the CORE pipeline working FIRST (Steps 1-7 below), THEN come back to
-polish and add your 3 questions. Don't try to perfect each step before moving
-on — you'll learn more from a rough end-to-end loop than a polished half.
-"""
 from __future__ import annotations
 
 import json
@@ -73,11 +50,6 @@ def load_corpus(corpus_dir: Path) -> list[dict[str, Any]]:
 
     Returns a list of dicts, each with: source (filename), title (first line),
     and text (full content).
-
-    TODO:
-      - Iterate over every *.txt file in corpus_dir (use Path.glob)
-      - For each file, read its text and extract the first non-empty line as title
-      - Return the list of doc dicts
     """
     documents = []
 
@@ -306,11 +278,6 @@ def ingest_chunks(chunks: list[dict[str, Any]]) -> None:
 
 def retrieve(query: str, k: int = 10) -> list[dict[str, Any]]:
     """Retrieve top-k chunks for a query.
-
-    TODO:
-      - Embed the query
-      - qdrant.search with the query vector, limit=k
-      - Return list of chunk dicts (include score for citations)
     """
     if not query.strip():
         raise ValueError("Query cannot be empty.")
